@@ -1,5 +1,5 @@
 import { DevEnvironment } from './environment.dev';
-import { ProdEnvironment } from './environment.prod';
+import { getProdEnvironment } from './environment.prod';
 
 export interface Environment {
     db_uri: string,
@@ -16,7 +16,7 @@ export interface Environment {
 
 export function getEnvironmentVariables() {
     if (process.env.NODE_ENV === 'production') {
-        return ProdEnvironment;
+        return getProdEnvironment();
     }
     return DevEnvironment;
 }
