@@ -28,9 +28,9 @@ class ItemRouter {
     patchRoutes() {
     }
 
-    putRoutes() {}
+    putRoutes() { }
 
-    deleteRoutes() {}
+    deleteRoutes() { }
 
 }
 
