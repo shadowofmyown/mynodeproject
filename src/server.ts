@@ -8,6 +8,8 @@ import RestaurantRouter from './routers/RestaurantRouter';
 import CityRouter from './routers/CityRouter';
 import City from './models/City';
 import BannerRouter from './routers/BannerRouter';
+import CategoryRouter from './routers/CategoryRouter';
+import ItemRouter from './routers/ItemRouter';
 
 export class Server {
 
@@ -52,6 +54,9 @@ export class Server {
         this.app.use('/api/restaurant', RestaurantRouter);
         this.app.use('/api/banner', BannerRouter);
         this.app.use('/api/city', CityRouter);
+        this.app.use('/api/category', CategoryRouter);
+        this.app.use('/api/item', ItemRouter);
+
     }
 
     error404Handler() {
