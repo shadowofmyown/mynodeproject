@@ -3,7 +3,7 @@ import * as dotenv from "dotenv";
 dotenv.config();
 
 export function getProdEnvironment(): Environment {
-    const dbUri = process.env.MONGODB_URI;
+    const dbUri = process.env.db_uri;
     if (!dbUri) {
         throw new Error("MONGODB_URI must be set in production");
     }
