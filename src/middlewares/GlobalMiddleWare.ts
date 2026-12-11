@@ -4,6 +4,8 @@ import { validationResult } from "express-validator";
 export class GlobalMiddleWare {
 
     static checkError(req, res, next) {
+        //it is coming from the express-validator, through order validator.
+        console.log('checkreq', req.body);
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
             console.log('checkError', new Error(errors.array()[0].msg));

@@ -29,7 +29,7 @@ export class AddressController {
                 updated_at: address.updated_at
             };
             res.send(response_address);
-        } catch(e) {
+        } catch (e) {
             next(e);
         }
     }
@@ -37,20 +37,24 @@ export class AddressController {
     static async getUserAddresses(req, res, next) {
         const user_id = req.user.aud;
         try {
-            const addresses = await Address.find({ user_id }, {user_id: 0, __v: 0}); 
-            res.send(addresses);
-        } catch(e) {
+            const address = await Address.find({ user_id }, { __v: 0 });//{ user_id: 0, __v: 0 }--these will be  excluded from the response
+            res.send(address);
+        } catch (e) {
             next(e);
         }
+        const address = await Address.find({ user_id });
+        res.send(address);
+        console.log('address', address);
+
     }
 
     static async getUserLimitedAddresses(req, res, next) {
         const user_id = req.user.aud;
         const limit = req.query.limit;
         try {
-            const addresses = await Address.find({ user_id }, {user_id: 0, __v: 0}).limit(limit); 
+            const addresses = await Address.find({ user_id }, { user_id: 0, __v: 0 }).limit(limit);
             res.send(addresses);
-        } catch(e) {
+        } catch (e) {
             next(e);
         }
     }
@@ -60,13 +64,13 @@ export class AddressController {
         const id = req.params.id;
         try {
             await Address.findOneAndDelete(
-                { 
+                {
                     user_id: user_id,
                     _id: id
                 }
-            ); 
+            );
             res.json({ success: true });
-        } catch(e) {
+        } catch (e) {
             next(e);
         }
     }
@@ -76,14 +80,14 @@ export class AddressController {
         const id = req.params.id;
         try {
             const address = await Address.findOne(
-                { 
+                {
                     user_id: user_id,
                     _id: id
                 },
                 { user_id: 0, __v: 0 }
-            ); 
+            );
             res.send(address);
-        } catch(e) {
+        } catch (e) {
             next(e);
         }
     }
@@ -94,7 +98,7 @@ export class AddressController {
         const data = req.body;
         try {
             const address = await Address.findOneAndUpdate(
-                { 
+                {
                     user_id: user_id,
                     _id: id
                 },
@@ -108,14 +112,14 @@ export class AddressController {
                     updated_at: new Date()
                 },
                 { new: true, projection: { user_id: 0, __v: 0 } }
-            ); 
-            if(address) {
+            );
+            if (address) {
                 res.send(address);
             } else {
                 // throw new Error('Address doesn\'t exist');
-                throw('Address doesn\'t exist');
+                throw ('Address doesn\'t exist');
             }
-        } catch(e) {
+        } catch (e) {
             next(e);
         }
     }
@@ -125,11 +129,11 @@ export class AddressController {
         const data = req.query;
         try {
             const address = await Address.findOne(
-                { user_id, lat: data.lat, lng: data.lng }, 
+                { user_id, lat: data.lat, lng: data.lng },
                 { user_id: 0, __v: 0 }
-            ); 
+            );
             res.send(address);
-        } catch(e) {
+        } catch (e) {
             next(e);
         }
     }

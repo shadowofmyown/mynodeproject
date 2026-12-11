@@ -18,7 +18,7 @@ class ItemRouter {
     }
 
     getRoutes() {
-        this.router.get('/menuItems/:restaurantId', GlobalMiddleWare.auth, ItemValidators.getMenuItems(), GlobalMiddleWare.checkError, ItemController.getMenu);
+        this.router.get('/menuItems/:restaurantId', ItemValidators.getMenuItems(), GlobalMiddleWare.checkError, ItemController.getMenu);
     }
 
     postRoutes() {

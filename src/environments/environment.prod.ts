@@ -10,10 +10,10 @@ export function getProdEnvironment(): Environment {
 
     return {
         db_uri: dbUri,
-        jwt_secret_key: "secreat_Key_1234",
+        jwt_secret_key: process.env.PROD_JWT_SECRET_KEY!,
         sendgrid: {
-            api_key: process.env.SENDGRID_API_KEY,
-            email_from: "nishanto1993@gmail.com",
+            api_key: process.env.SENDGRID_API_KEY!,
+            email_from: process.env.PROD_SENDGRID_EMAIL_FROM!,
         },
 
         //not using below code for now

@@ -6,19 +6,19 @@ export class OrderValidators {
     static placeOrder() {
         return [
             body('restaurant_id', 'Restaurant ID is required').isString()
-            .custom((restaurant_id, {req}) => {
-                return Restaurant.findById(restaurant_id).then(restaurant => {
-                    if (restaurant) {
-                        req.restaurant = restaurant;
-                        return true;
-                    } else {
-                        // throw new Error('Restaurant doesn\'t exist');
-                        throw('Restaurant doesn\'t exist');
-                    }
-                }).catch(e => {
-                    throw new Error(e);
-                })
-            }),
+                .custom((restaurant_id, { req }) => {
+                    return Restaurant.findById(restaurant_id).then(restaurant => {
+                        if (restaurant) {
+                            req.restaurant = restaurant;
+                            return true;
+                        } else {
+                            // throw new Error('Restaurant doesn\'t exist');
+                            throw ('Restaurant doesn\'t exist');
+                        }
+                    }).catch(e => {
+                        throw new Error(e);
+                    })
+                }),
             body('order', 'Order Items is required').isString(),
             body('address', 'Address is required').isString(),
             body('status', 'Order status is required').isString(),

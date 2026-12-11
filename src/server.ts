@@ -10,7 +10,9 @@ import City from './models/City';
 import BannerRouter from './routers/BannerRouter';
 import CategoryRouter from './routers/CategoryRouter';
 import ItemRouter from './routers/ItemRouter';
-
+import AddressRouter from './routers/AddressRouter';
+import OrderRouter from './routers/OrderRouter';
+import * as dotenv from 'dotenv';
 export class Server {
 
     public app: express.Application = express();
@@ -23,9 +25,13 @@ export class Server {
     }
 
     setConfigs() {
+        this.dotenvConfigs();
         this.connectMongoDB();
         this.allowCors();
         this.configureBodyParser();
+    }
+    dotenvConfigs() {
+        dotenv.config({ path: __dirname + '/.env' })
     }
 
     connectMongoDB() {
@@ -38,14 +44,14 @@ export class Server {
     }
 
     configureBodyParser() {
-        this.app.use(bodyParser.urlencoded({
+        this.app.use(bodyParser.urlencoded({//Parses incoming request body into JavaScript data structure and exposes it on req.body. This object will contain key-value pairs, where the value can be a string or array (when extended is false), or any type (when extended is true).
             extended: true
         }));
         // this.app.use(bodyParser.json());
     }
 
     allowCors() {
-        this.app.use(cors());
+        this.app.use(cors());//this will allow all the requests from all the domains//we can set for specific domain also
     }
 
     setRoutes() {
@@ -56,6 +62,8 @@ export class Server {
         this.app.use('/api/city', CityRouter);
         this.app.use('/api/category', CategoryRouter);
         this.app.use('/api/item', ItemRouter);
+        this.app.use('/api/address', AddressRouter);
+        this.app.use('/api/order', OrderRouter);
 
     }
 

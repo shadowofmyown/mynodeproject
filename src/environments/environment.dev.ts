@@ -2,15 +2,15 @@ import { Environment } from "./environment";
 import * as dotenv from "dotenv";
 dotenv.config();
 export const DevEnvironment: Environment = {
-    db_uri: "mongodb://127.0.0.1:27017/test",
-    jwt_secret_key: "secreat_Key_1234",
+    db_uri: process.env.DEV_DB_URI!,
+    jwt_secret_key: process.env.DEV_JWT_SECRET_KEY!,
     sendgrid: {
-        api_key: process.env.SENDGRID_API_KEY,
-        email_from: "nishanto1993@gmail.com",
+        api_key: process.env.SENDGRID_API_KEY!,
+        email_from: process.env.DEV_SENDGRID_EMAIL_FROM!,
     },
     //not using below code for now
-    //   gmail_auth: {
-    //     user: "your_gmail_email_id",
-    //     pass: "your_gmail_password",
-    //   },
+    // gmail_auth: {
+    //     user: process.env.DEV_GMAIL_USER!,
+    //     pass: process.env.DEV_GMAIL_PASSWORD!,
+    // },
 };

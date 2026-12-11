@@ -14,7 +14,7 @@ export class UserController {
         const type = req.body.type;
         const status = req.body.status;
         const verification_token = Utils.generateVerificationToken();
-        
+
         try {
             const hash = await Utils.encryptPassword(password);
             const data = {
@@ -45,7 +45,7 @@ export class UserController {
                 subject: 'Email Verification',
                 html: `<h1>Your Otp is ${verification_token}</h1>`
             });
-        } catch(e) {
+        } catch (e) {
             next(e);
         }
     }
@@ -58,7 +58,7 @@ export class UserController {
                 {
                     email: email,
                     verification_token: verification_token,
-                    verification_token_time: {$gt: Date.now()}
+                    verification_token_time: { $gt: Date.now() }
                 },
                 {
                     email_verified: true,
@@ -68,17 +68,17 @@ export class UserController {
                     new: true
                 }
             );
-            if(user) {
+            if (user) {
                 res.send(user);
             } else {
                 throw new Error('Wrong Otp or Email Verification Token Is Expired. Please try again...');
             }
-        } catch(e) {
+        } catch (e) {
             next(e);
         }
     }
 
-    static async resendVerificationEmail(req, res, next) { 
+    static async resendVerificationEmail(req, res, next) {
         const email = req.user.email;
         const verification_token = Utils.generateVerificationToken();
         try {
@@ -90,7 +90,7 @@ export class UserController {
                     verification_token_time: Date.now() + new Utils().MAX_TOKEN_TIME
                 }
             );
-            if(user) {
+            if (user) {
                 res.json({ success: true });
                 await NodeMailer.sendMail({
                     to: [user.email],
@@ -100,7 +100,7 @@ export class UserController {
             } else {
                 throw new Error('User doesn\'t exist');
             }
-        } catch(e) {
+        } catch (e) {
             next(e);
         }
     }
@@ -125,7 +125,7 @@ export class UserController {
                 token: token,
                 user: user
             });
-        } catch(e) {
+        } catch (e) {
             next(e);
         }
     }
@@ -142,7 +142,7 @@ export class UserController {
                     reset_password_token_time: Date.now() + new Utils().MAX_TOKEN_TIME
                 }
             );
-            if(user) {
+            if (user) {
                 res.json({ success: true });
                 await NodeMailer.sendMail({
                     to: [user.email],
@@ -152,7 +152,7 @@ export class UserController {
             } else {
                 throw new Error('User doesn\'t exist');
             }
-        } catch(e) {
+        } catch (e) {
             next(e);
         }
     }
@@ -174,12 +174,12 @@ export class UserController {
                 },
                 { new: true }
             );
-            if(updatedUser) {
+            if (updatedUser) {
                 res.send(updatedUser);
             } else {
                 throw new Error('User doesn\'t exist');
             }
-        } catch(e) {
+        } catch (e) {
             next(e);
         }
     }
@@ -188,12 +188,12 @@ export class UserController {
         const user = req.user;
         try {
             const profile = await User.findById(user.aud);
-            if(profile) {
+            if (profile) {
                 res.send(profile);
             } else {
                 throw new Error('User doesn\'t exist');
             }
-        } catch(e) {
+        } catch (e) {
             next(e);
         }
     }
@@ -208,7 +208,7 @@ export class UserController {
                 { new: true }
             );
             res.send(userData);
-        } catch(e) {
+        } catch (e) {
             next(e);
         }
     }
@@ -221,7 +221,7 @@ export class UserController {
         const verification_token = Utils.generateVerificationToken();
         try {
             const userData = await User.findById(user.aud);
-            if(!userData) throw new Error('User doesn\'t exist');
+            if (!userData) throw new Error('User doesn\'t exist');
             await Utils.comparePassword({
                 password: plain_password,
                 encrypt_password: userData.password
@@ -254,9 +254,9 @@ export class UserController {
                 subject: 'Email Verification',
                 html: `<h1>Your Otp is ${verification_token}</h1>`
             });
-        } catch(e) {
+        } catch (e) {
             next(e);
         }
     }
-    
+
 }

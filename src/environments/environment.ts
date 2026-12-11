@@ -17,6 +17,8 @@ export interface Environment {
 export function getEnvironmentVariables() {
     if (process.env.NODE_ENV === 'production') {
         return getProdEnvironment();
+        console.log('Using production environment variables');
     }
+    console.log('Using development environment variables');
     return DevEnvironment;
 }
