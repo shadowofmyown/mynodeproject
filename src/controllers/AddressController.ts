@@ -28,6 +28,7 @@ export class AddressController {
                 created_at: address.created_at,
                 updated_at: address.updated_at
             };
+            console.log('Before sending:', res.headersSent);
             res.send(response_address);
         } catch (e) {
             next(e);
@@ -36,15 +37,23 @@ export class AddressController {
 
     static async getUserAddresses(req, res, next) {
         const user_id = req.user.aud;
+        const page = parseInt(req.query.page) || 1;
+        const limit = parseInt(req.query.limit) || 10;
+        const skip = (page - 1) * limit;
+
         try {
-            const address = await Address.find({ user_id }, { __v: 0 });//{ user_id: 0, __v: 0 }--these will be  excluded from the response
-            res.send(address);
+            const totalAddresses = await Address.countDocuments({ user_id });
+            const address = await Address.find({ user_id }, { __v: 0 }).skip(skip).limit(limit).sort({ _id: -1 });
+            res.send({
+                addresses: address,
+                totalAddresses,
+                page,
+                limit
+            });
         } catch (e) {
             next(e);
         }
-        const address = await Address.find({ user_id });
-        res.send(address);
-        console.log('address', address);
+
 
     }
 

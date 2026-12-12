@@ -137,13 +137,16 @@ export class RestaurantController {
     }
 
     static async getRestaurants(req, res, next) {
+        const limit = parseInt(req.query.limit) || 10;
+        const page = parseInt(req.query.page) || 1;
+        const skip = (page - 1) * limit;
         try {
             const restaurants = await Restaurant.find(
                 {
                     status: 'active'
                 }
-            );
-            res.send(restaurants);
+            ).skip(skip).limit(limit);
+            res.send({ restaurants: restaurants, page, limit });
         } catch (e) {
             next(e);
         }
