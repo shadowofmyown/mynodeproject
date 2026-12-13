@@ -1,4 +1,5 @@
 import Order from "../models/Order";
+import { getPagination } from "../utils/pagination";
 
 export class OrderController {
 
@@ -44,19 +45,18 @@ export class OrderController {
     }
 
     static async getUserOrders(req, res, next) {
-        console.log('Inside getUserOrders', req.query.limit);
         const user_id = req.user.aud;
-        const page = parseInt(req.query.page) || 1;
-        const limit = parseInt(req.query.limit) || 10;
-        const skip = (page - 1) * limit;
-
         try {
+            const { page, limit, skip } = getPagination(req.query);
             const totalOrders = await Order.countDocuments({ user_id });
+            const totalPages = Math.ceil(totalOrders / limit);
+            const hasNextPage = page < totalPages;
+            const hasPreviousPage = page > 1;
             const orders = await Order.find({ user_id }, { user_id: 0, __v: 0 }).skip(skip).limit(limit)
                 .sort({ 'created_at': -1 })
                 .populate('restaurant_id')
                 .exec();
-            res.send({ orders: orders, page, limit, totalOrders });
+            res.send({ orders: orders, page, limit, totalOrders, totalPages, hasNextPage, hasPreviousPage });
         } catch (e) {
             next(e);
         }

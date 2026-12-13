@@ -1,6 +1,7 @@
 import Category from "../models/Category";
 import Restaurant from "../models/Restaurant";
 import User from "../models/User";
+import { getPagination } from "../utils/pagination";
 import { Utils } from "../utils/Utils";
 
 export class RestaurantController {
@@ -137,16 +138,21 @@ export class RestaurantController {
     }
 
     static async getRestaurants(req, res, next) {
-        const limit = parseInt(req.query.limit) || 10;
-        const page = parseInt(req.query.page) || 1;
-        const skip = (page - 1) * limit;
+        const user_id = req.user.aud;
+        console.log('user_id', user_id);
         try {
+            const { page, limit, skip } = getPagination(req.query);
+            const totalRestaurants = await Restaurant.countDocuments({ user_id });
+            console.log('totalRestaurants', totalRestaurants);
+            const totalPages = Math.ceil(totalRestaurants / limit);
+            const hasNextPage = page < totalPages;
+            const hasPreviousPage = page > 1;
             const restaurants = await Restaurant.find(
                 {
                     status: 'active'
                 }
             ).skip(skip).limit(limit);
-            res.send({ restaurants: restaurants, page, limit });
+            res.send({ restaurants: restaurants, page, limit, totalPages, hasNextPage, hasPreviousPage });
         } catch (e) {
             next(e);
         }

@@ -1,4 +1,5 @@
 import Address from "../models/Address";
+import { getPagination } from "../utils/pagination";
 
 export class AddressController {
 
@@ -37,18 +38,21 @@ export class AddressController {
 
     static async getUserAddresses(req, res, next) {
         const user_id = req.user.aud;
-        const page = parseInt(req.query.page) || 1;
-        const limit = parseInt(req.query.limit) || 10;
-        const skip = (page - 1) * limit;
-
         try {
+            const { page, limit, skip } = getPagination(req.query);
             const totalAddresses = await Address.countDocuments({ user_id });
+            const totalPages = Math.ceil(totalAddresses / limit);
+            const hasNextPage = page < totalPages;
+            const hasPreviousPage = page > 1;
             const address = await Address.find({ user_id }, { __v: 0 }).skip(skip).limit(limit).sort({ _id: -1 });
             res.send({
                 addresses: address,
                 totalAddresses,
                 page,
-                limit
+                limit,
+                totalPages,
+                hasNextPage,
+                hasPreviousPage
             });
         } catch (e) {
             next(e);
